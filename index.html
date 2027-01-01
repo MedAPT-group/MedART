@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedART — Medical Adaptive Reconstruction &amp; Tracking / RadioTherapy | MedAPT Group</title>
+  <meta name="description" content="MedART (Medical Adaptive Reconstruction &amp; Tracking / Medical Adaptive RadioTherapy) research series by MedAPT Group @ Shanghai Jiao Tong University.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MedART — Medical Adaptive Reconstruction &amp; Tracking / RadioTherapy">
+  <meta property="og:description" content="Unified research portal for the MedART series by MedAPT Group @ SJTU, starting with MedART-DIR.">
+  <meta property="og:url" content="https://medapt.cn/MedART/">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Sync theme before first paint (matches medapt.cn `wc-color-theme` convention) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("wc-color-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var dark = saved ? saved === "dark" : prefersDark;
+        if (dark) {
+          document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = "dark";
+        } else {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.style.colorScheme = "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- Sticky Frosted Navbar -->
+  <header id="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="navbar-brand" href="#overview" data-route="overview" aria-label="MedAPT · MedART Series Home">
+        <!-- Verbatim MedAPT logo-medapt.svg -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="24 88 1760 1028" role="img" aria-label="MedAPT" class="medapt-brand-svg">
+          <defs>
+            <linearGradient id="medaptVeilGrad" x1="104" y1="604" x2="1184" y2="604" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--medapt-logo-halo, #FAFBFD)" stop-opacity="0"></stop>
+              <stop offset="10%" stop-color="var(--medapt-logo-halo, #FAFBFD)" stop-opacity="0.35"></stop>
+              <stop offset="45%" stop-color="var(--medapt-logo-halo, #FAFBFD)" stop-opacity="0.68"></stop>
+              <stop offset="100%" stop-color="var(--medapt-logo-halo, #FAFBFD)" stop-opacity="0.76"></stop>
+            </linearGradient>
+            <linearGradient id="medaptBraggGrad" x1="44" y1="0" x2="1352" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--medapt-logo-iris, #5F93EC)" stop-opacity="0.24"></stop>
+              <stop offset="22%" stop-color="var(--medapt-logo-iris, #5F93EC)" stop-opacity="0.66"></stop>
+              <stop offset="58%" stop-color="var(--medapt-logo-iris, #6A9CF0)" stop-opacity="0.74"></stop>
+              <stop offset="77%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.84"></stop>
+              <stop offset="91%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.78"></stop>
+              <stop offset="100%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.28"></stop>
+            </linearGradient>
+            <linearGradient id="medaptBeamAura" x1="76" y1="604" x2="1195" y2="604" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0"></stop>
+              <stop offset="32%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0.16"></stop>
+              <stop offset="84%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0.30"></stop>
+              <stop offset="100%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.32"></stop>
+            </linearGradient>
+            <linearGradient id="medaptBeamGrad" x1="104" y1="604" x2="1184" y2="604" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0"></stop>
+              <stop offset="22%" stop-color="var(--medapt-logo-beam, #669DF5)" stop-opacity="0.52"></stop>
+              <stop offset="80%" stop-color="var(--medapt-logo-beam, #5B93F0)" stop-opacity="0.80"></stop>
+              <stop offset="100%" stop-color="var(--medapt-logo-beam-tip, #8DC0FF)" stop-opacity="0.92"></stop>
+            </linearGradient>
+            <radialGradient id="medaptStopGlow" cx="1176" cy="604" r="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.44"></stop>
+              <stop offset="52%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0.18"></stop>
+              <stop offset="100%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+          <g fill="currentColor" fill-rule="evenodd">
+            <path d="M 178 704 L 178 445 L 222 445 L 322 610 L 422 445 L 466 445 L 466 704 L 415 704 L 415 538 L 341 660 L 303 660 L 229 538 L 229 704 Z"></path>
+            <path d="M 708 620 C 709 613, 710 606, 710 599 C 710 541, 667 501, 608 501 C 547 501, 506 544, 506 605 C 506 666, 549 708, 613 708 C 652 708, 682 694, 701 669 L 667 642 C 653 659, 636 667, 614 667 C 581 667, 559 648, 555 620 L 708 620 Z M 556 584 C 561 557, 581 540, 608 540 C 636 540, 656 557, 660 584 L 556 584 Z"></path>
+            <path d="M 895 428 L 947 428 L 947 704 L 897 704 L 897 677 C 881 697, 858 708, 829 708 C 774 708, 736 666, 736 605 C 736 544, 774 501, 829 501 C 857 501, 880 512, 895 531 L 895 428 Z M 842 665 C 873 665, 896 641, 896 605 C 896 569, 873 544, 842 544 C 810 544, 788 569, 788 605 C 788 641, 810 665, 842 665 Z"></path>
+            <path d="M 1315 704 L 1315 445 L 1432 445 C 1495 445, 1534 481, 1534 538 C 1534 595, 1495 631, 1432 631 L 1369 631 L 1369 704 L 1315 704 Z M 1369 584 L 1428 584 C 1463 584, 1481 567, 1481 538 C 1481 509, 1463 492, 1428 492 L 1369 492 L 1369 584 Z"></path>
+            <path d="M 1548 445 L 1768 445 L 1768 493 L 1685 493 L 1685 704 L 1631 704 L 1631 493 L 1548 493 Z"></path>
+          </g>
+          <path d="M 104 604 L 1175 595.5 A 8.5 8.5 0 0 1 1175 612.5 Z" fill="url(#medaptVeilGrad)" style="opacity:var(--medapt-logo-veil, 1)"></path>
+          <path d="M 44 725 L 900 725 C 1015 725, 1068 698, 1104 546 C 1134 420, 1158 212, 1173 134 C 1178 109, 1186 109, 1191 135 C 1207 222, 1235 510, 1265 795 C 1286 985, 1308 1072, 1352 1096" fill="none" stroke="url(#medaptBraggGrad)" stroke-width="35" stroke-opacity="0.20" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M 44 725 L 900 725 C 1015 725, 1068 698, 1104 546 C 1134 420, 1158 212, 1173 134 C 1178 109, 1186 109, 1191 135 C 1207 222, 1235 510, 1265 795 C 1286 985, 1308 1072, 1352 1096" fill="none" stroke="url(#medaptBraggGrad)" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M 44 725 L 900 725 C 1015 725, 1068 698, 1104 546 C 1134 420, 1158 212, 1173 134 C 1178 109, 1186 109, 1191 135 C 1207 222, 1235 510, 1265 795 C 1286 985, 1308 1072, 1352 1096" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.34" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="1176" cy="604" r="30" fill="url(#medaptStopGlow)"></circle>
+          <path d="M 76 604 L 1174 583 A 21 21 0 0 1 1174 625 Z" fill="url(#medaptBeamAura)"></path>
+          <path d="M 104 604 L 1175 595.5 A 8.5 8.5 0 0 1 1175 612.5 Z" fill="url(#medaptBeamGrad)"></path>
+          <path d="M 210 604 L 1175 600.8 A 3.2 3.2 0 0 1 1175 607.2 Z" fill="#FFFFFF" fill-opacity="0.76"></path>
+          <circle cx="1176" cy="604" r="4.8" fill="#FFFFFF" fill-opacity="0.90"></circle>
+        </svg>
+        <span class="brand-sub-badge">MedART</span>
+      </a>
+
+      <div class="nav-menu" role="navigation" aria-label="Site sections">
+        <a class="nav-link active" href="#overview" id="nav-overview" data-route="overview">Overview</a>
+        <a class="nav-link" href="#projects-stage" id="nav-subprojects">Subprojects</a>
+        <a class="nav-link" href="https://github.com/MedAPT-group" target="_blank" rel="noopener noreferrer" id="nav-github">GitHub &#8599;</a>
+        <a class="nav-link" href="https://medapt.cn/" target="_blank" rel="noopener noreferrer" id="nav-lab">MedAPT Group &#8599;</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- Compact Editorial Hero Card -->
+    <section class="medart-hero" aria-label="MedART Series Overview">
+      <div class="medart-hero-grid">
+        <div class="medart-hero-copy">
+          <div class="micro-eyebrow" id="hero-eyebrow">MEDAPT RESEARCH SERIES · SHANGHAI JIAO TONG UNIVERSITY</div>
+          <h1 id="hero-title"><span class="hero-accent">MedART</span> Research Series</h1>
+          <div class="hero-dual-meanings" id="hero-dual-meanings" aria-label="MedART dual acronym expansions">
+            <span class="dual-meaning-pill is-iris"><span class="dual-meaning-key">Imaging &amp; Motion</span><span class="dual-meaning-val">Medical Adaptive Reconstruction &amp; Tracking</span></span>
+            <span class="dual-meaning-pill is-coral"><span class="dual-meaning-key">Clinical Goal</span><span class="dual-meaning-val">Medical Adaptive RadioTherapy</span></span>
+          </div>
+          <p class="medart-hero-lead" id="hero-tagline">
+            Uniting physics-informed modeling and generative AI across adaptive medical image reconstruction, deformable registration &amp; motion tracking, and adaptive radiotherapy.
+          </p>
+        </div>
+        <div class="medart-hero-actions">
+          <a class="medart-btn-primary" href="#DIR" data-route="DIR" id="hero-primary-cta">Explore MedART-DIR</a>
+          <a class="medart-btn-secondary" href="https://medapt.cn/" target="_blank" rel="noopener noreferrer" id="hero-lab-cta">MedAPT Group &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hash-Linked Subproject Stage -->
+    <section id="projects-stage" aria-label="MedART Subprojects">
+      <div class="tab-bar-shell">
+        <div class="tab-list" id="series-tablist" role="tablist" aria-label="MedART Subproject Tabs"></div>
+        <button class="hash-hint-pill" id="copy-current-hash" type="button" title="Copy direct link to this view">
+          <span>Direct Link:</span>
+          <code id="current-hash-label">#overview</code>
+        </button>
+      </div>
+
+      <div id="unknown-hash-banner" class="unknown-hash-notice" hidden>
+        <span>Subproject tag <code id="unknown-hash-code"></code> was not found — showing all MedART subprojects below.</span>
+        <button class="medart-pill" id="dismiss-unknown-hash" type="button">Dismiss</button>
+      </div>
+
+      <div id="stage-panel" role="tabpanel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- 3-Column MedAPT Footer -->
+  <footer class="page-footer">
+    <div class="footer-shell">
+      <div class="medapt-footer-grid">
+        <div>
+          <span class="medapt-footer-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="24 88 1760 1028" role="img" aria-label="MedAPT" class="medapt-brand-svg">
+              <defs>
+                <linearGradient id="medaptFootVeilGrad" x1="104" y1="604" x2="1184" y2="604" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--medapt-logo-halo, #FFFFFF)" stop-opacity="0"></stop>
+                  <stop offset="10%" stop-color="var(--medapt-logo-halo, #FFFFFF)" stop-opacity="0.35"></stop>
+                  <stop offset="45%" stop-color="var(--medapt-logo-halo, #FFFFFF)" stop-opacity="0.68"></stop>
+                  <stop offset="100%" stop-color="var(--medapt-logo-halo, #FFFFFF)" stop-opacity="0.76"></stop>
+                </linearGradient>
+                <linearGradient id="medaptFootBraggGrad" x1="44" y1="0" x2="1352" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--medapt-logo-iris, #5F93EC)" stop-opacity="0.24"></stop>
+                  <stop offset="22%" stop-color="var(--medapt-logo-iris, #5F93EC)" stop-opacity="0.66"></stop>
+                  <stop offset="58%" stop-color="var(--medapt-logo-iris, #6A9CF0)" stop-opacity="0.74"></stop>
+                  <stop offset="77%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.84"></stop>
+                  <stop offset="91%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.78"></stop>
+                  <stop offset="100%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.28"></stop>
+                </linearGradient>
+                <linearGradient id="medaptFootBeamAura" x1="76" y1="604" x2="1195" y2="604" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0"></stop>
+                  <stop offset="32%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0.16"></stop>
+                  <stop offset="84%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0.30"></stop>
+                  <stop offset="100%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.32"></stop>
+                </linearGradient>
+                <linearGradient id="medaptFootBeamGrad" x1="104" y1="604" x2="1184" y2="604" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0"></stop>
+                  <stop offset="22%" stop-color="var(--medapt-logo-beam, #669DF5)" stop-opacity="0.52"></stop>
+                  <stop offset="80%" stop-color="var(--medapt-logo-beam, #5B93F0)" stop-opacity="0.80"></stop>
+                  <stop offset="100%" stop-color="var(--medapt-logo-beam-tip, #8DC0FF)" stop-opacity="0.92"></stop>
+                </linearGradient>
+                <radialGradient id="medaptFootStopGlow" cx="1176" cy="604" r="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--medapt-logo-coral, #F06E83)" stop-opacity="0.44"></stop>
+                  <stop offset="52%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0.18"></stop>
+                  <stop offset="100%" stop-color="var(--medapt-logo-beam, #72A8FA)" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <g fill="currentColor" fill-rule="evenodd">
+                <path d="M 178 704 L 178 445 L 222 445 L 322 610 L 422 445 L 466 445 L 466 704 L 415 704 L 415 538 L 341 660 L 303 660 L 229 538 L 229 704 Z"></path>
+                <path d="M 708 620 C 709 613, 710 606, 710 599 C 710 541, 667 501, 608 501 C 547 501, 506 544, 506 605 C 506 666, 549 708, 613 708 C 652 708, 682 694, 701 669 L 667 642 C 653 659, 636 667, 614 667 C 581 667, 559 648, 555 620 L 708 620 Z M 556 584 C 561 557, 581 540, 608 540 C 636 540, 656 557, 660 584 L 556 584 Z"></path>
+                <path d="M 895 428 L 947 428 L 947 704 L 897 704 L 897 677 C 881 697, 858 708, 829 708 C 774 708, 736 666, 736 605 C 736 544, 774 501, 829 501 C 857 501, 880 512, 895 531 L 895 428 Z M 842 665 C 873 665, 896 641, 896 605 C 896 569, 873 544, 842 544 C 810 544, 788 569, 788 605 C 788 641, 810 665, 842 665 Z"></path>
+                <path d="M 1315 704 L 1315 445 L 1432 445 C 1495 445, 1534 481, 1534 538 C 1534 595, 1495 631, 1432 631 L 1369 631 L 1369 704 L 1315 704 Z M 1369 584 L 1428 584 C 1463 584, 1481 567, 1481 538 C 1481 509, 1463 492, 1428 492 L 1369 492 L 1369 584 Z"></path>
+                <path d="M 1548 445 L 1768 445 L 1768 493 L 1685 493 L 1685 704 L 1631 704 L 1631 493 L 1548 493 Z"></path>
+              </g>
+              <path d="M 104 604 L 1175 595.5 A 8.5 8.5 0 0 1 1175 612.5 Z" fill="url(#medaptFootVeilGrad)" style="opacity:var(--medapt-logo-veil, 1)"></path>
+              <path d="M 44 725 L 900 725 C 1015 725, 1068 698, 1104 546 C 1134 420, 1158 212, 1173 134 C 1178 109, 1186 109, 1191 135 C 1207 222, 1235 510, 1265 795 C 1286 985, 1308 1072, 1352 1096" fill="none" stroke="url(#medaptFootBraggGrad)" stroke-width="35" stroke-opacity="0.20" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M 44 725 L 900 725 C 1015 725, 1068 698, 1104 546 C 1134 420, 1158 212, 1173 134 C 1178 109, 1186 109, 1191 135 C 1207 222, 1235 510, 1265 795 C 1286 985, 1308 1072, 1352 1096" fill="none" stroke="url(#medaptFootBraggGrad)" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M 44 725 L 900 725 C 1015 725, 1068 698, 1104 546 C 1134 420, 1158 212, 1173 134 C 1178 109, 1186 109, 1191 135 C 1207 222, 1235 510, 1265 795 C 1286 985, 1308 1072, 1352 1096" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.34" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="1176" cy="604" r="30" fill="url(#medaptFootStopGlow)"></circle>
+              <path d="M 76 604 L 1174 583 A 21 21 0 0 1 1174 625 Z" fill="url(#medaptFootBeamAura)"></path>
+              <path d="M 104 604 L 1175 595.5 A 8.5 8.5 0 0 1 1175 612.5 Z" fill="url(#medaptFootBeamGrad)"></path>
+              <path d="M 210 604 L 1175 600.8 A 3.2 3.2 0 0 1 1175 607.2 Z" fill="#FFFFFF" fill-opacity="0.76"></path>
+              <circle cx="1176" cy="604" r="4.8" fill="#FFFFFF" fill-opacity="0.90"></circle>
+            </svg>
+          </span>
+          <p class="footer-tagline" id="footer-tagline">
+            MedART — Medical Adaptive Reconstruction &amp; Tracking &amp; Medical Adaptive RadioTherapy, by MedAPT Group @ SJTU.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <ul class="footer-links" id="footer-explore-links"></ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links" id="footer-contact-links"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footer-copyright">&copy; 2026 MedAPT Group · Shanghai Jiao Tong University</span>
+        <span>Aligned with <a href="https://medapt.cn/" target="_blank" rel="noopener noreferrer" style="color:var(--medapt-primary);font-weight:600;">medapt.cn</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top -->
+  <button class="medart-back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/projects.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

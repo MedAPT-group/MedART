@@ -1,0 +1,152 @@
+<!--
+  MedART Series Navigation Banner (Drop-in Snippet for Subproject Pages)
+  Usage:
+    1. Paste this snippet right after <body> inside any subproject's standalone Project Page.
+    2. Set `data-current="DIR"` (or the matching subproject ID) on `#medart-series-bar`.
+    3. All classes are prefixed with `.medart-sbar-*` so they never collide with Bulma/Nerfies/Bootstrap CSS.
+-->
+<div id="medart-series-bar" class="medart-sbar" data-current="DIR" role="navigation" aria-label="MedART Series Navigation">
+  <style>
+    .medart-sbar {
+      --sbar-bg: #fafbfd;
+      --sbar-surface: #ffffff;
+      --sbar-surface-soft: #f3f6fb;
+      --sbar-text: #1e293b;
+      --sbar-muted: #64748b;
+      --sbar-line: #dce3ec;
+      --sbar-iris: #4875c7;
+      --sbar-primary: #355ca8;
+      --sbar-coral: #dc6677;
+      position: relative;
+      z-index: 50;
+      border-bottom: 1px solid var(--sbar-line);
+      background: var(--sbar-bg);
+      color: var(--sbar-text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    html.dark .medart-sbar {
+      --sbar-bg: #0b1220;
+      --sbar-surface: #111b2e;
+      --sbar-surface-soft: #17243b;
+      --sbar-text: #f4f8ff;
+      --sbar-muted: #94a3b8;
+      --sbar-line: #22334f;
+      --sbar-iris: #78a1e5;
+      --sbar-primary: #78a1e5;
+      --sbar-coral: #e57a89;
+    }
+    .medart-sbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .medart-sbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .medart-sbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--sbar-text);
+      text-decoration: none;
+      margin-right: 4px;
+    }
+    .medart-sbar-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--sbar-iris) 55%, var(--sbar-coral) 100%);
+    }
+    .medart-sbar-sep {
+      color: var(--sbar-line);
+      user-select: none;
+    }
+    .medart-sbar-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .medart-sbar-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 6px;
+      color: var(--sbar-muted);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+    .medart-sbar-link:hover {
+      color: var(--sbar-primary);
+      background: var(--sbar-surface-soft);
+    }
+    .medart-sbar-link.is-active {
+      color: var(--sbar-primary);
+      background: var(--sbar-surface);
+      border: 1px solid var(--sbar-line);
+    }
+    .medart-sbar-link.is-active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sbar-iris) 0%, var(--sbar-iris) 74%, var(--sbar-coral) 74%, var(--sbar-coral) 100%);
+    }
+    .medart-sbar-lab {
+      color: var(--sbar-muted);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .medart-sbar-lab:hover {
+      color: var(--sbar-primary);
+    }
+  </style>
+
+  <div class="medart-sbar-inner">
+    <div class="medart-sbar-left">
+      <a class="medart-sbar-brand" href="https://medapt.cn/MedART/">
+        <span class="medart-sbar-brand-dot" aria-hidden="true"></span>
+        <span>MedART Series</span>
+      </a>
+      <span class="medart-sbar-sep" aria-hidden="true">|</span>
+      <div class="medart-sbar-links">
+        <a class="medart-sbar-link" data-tag="overview" href="https://medapt.cn/MedART/#overview">Overview</a>
+        <a class="medart-sbar-link" data-tag="DIR" href="https://medapt.cn/MedART/#DIR">DIR</a>
+      </div>
+    </div>
+    <a class="medart-sbar-lab" href="https://medapt.cn/" target="_blank" rel="noopener noreferrer">MedAPT Group &#8599;</a>
+  </div>
+
+  <script>
+    (function () {
+      var bar = document.getElementById("medart-series-bar");
+      if (!bar) return;
+      var current = (bar.getAttribute("data-current") || "").trim().toLowerCase();
+      if (!current) return;
+      var items = bar.querySelectorAll(".medart-sbar-link[data-tag]");
+      for (var i = 0; i < items.length; i++) {
+        if ((items[i].getAttribute("data-tag") || "").toLowerCase() === current) {
+          items[i].classList.add("is-active");
+          items[i].setAttribute("aria-current", "page");
+        }
+      }
+    })();
+  </script>
+</div>

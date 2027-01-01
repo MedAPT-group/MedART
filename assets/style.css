@@ -1,0 +1,1327 @@
+/*
+ * MedART Series Design System
+ * Strictly aligned with MedAPT × SJTU Editorial Iris-Coral (`https://medapt.cn/`):
+ * - Iris (#4875C7 / #355CA8 / #78A1E5): deterministic physics & primary identity
+ * - Coral (#DC6677 / #B84758): Bragg-peak focal tension (<5% editorial accents)
+ * - Crisp open paper canvas (#FAFBFD / #FFFFFF) & slate hairlines (#DCE3EC)
+ */
+
+:root {
+  --medapt-page: #fafbfd;
+  --medapt-surface: #ffffff;
+  --medapt-surface-soft: #f3f6fb;
+  --medapt-surface-blue: #f3f7fd;
+  --medapt-text: #1e293b;
+  --medapt-text-2: #334155;
+  --medapt-muted: #64748b;
+  --medapt-faint: #8290a2;
+  --medapt-line: #dce3ec;
+  --medapt-line-strong: #c4ced9;
+  --medapt-iris: #4875c7;
+  --medapt-primary: #355ca8;
+  --medapt-primary-hover: #294a8a;
+  --medapt-primary-soft: rgba(72, 117, 199, 0.09);
+  --medapt-coral: #dc6677;
+  --medapt-coral-text: #b84758;
+  --medapt-coral-soft: #fdf2f4;
+  --medapt-focus: rgba(72, 117, 199, 0.28);
+  --medapt-shadow: 0 10px 28px rgba(30, 41, 59, 0.06);
+  --medapt-shadow-hover: 0 14px 34px rgba(30, 41, 59, 0.1);
+  --medapt-success: #15803d;
+  --medapt-warning: #b45309;
+  --medapt-radius-sm: 6px;
+  --medapt-radius-md: 10px;
+  --medapt-radius-lg: 14px;
+  --medapt-radius-xl: 16px;
+  --medapt-content: 760px;
+  --medapt-list: 1000px;
+  --medapt-shell: 1120px;
+
+  /* Adaptive inline SVG brand mark tokens */
+  --medapt-logo-halo: #fafbfd;
+  --medapt-logo-veil: 1;
+  --medapt-logo-iris: #5f93ec;
+  --medapt-logo-beam: #689ff5;
+  --medapt-logo-beam-tip: #8dc0ff;
+  --medapt-logo-coral: #f06e83;
+
+  --medapt-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html.dark {
+  --medapt-page: #0b1220;
+  --medapt-surface: #111b2e;
+  --medapt-surface-soft: #17243b;
+  --medapt-surface-blue: #162847;
+  --medapt-text: #f4f8ff;
+  --medapt-text-2: #cbd5e1;
+  --medapt-muted: #94a3b8;
+  --medapt-faint: #64748b;
+  --medapt-line: #22334f;
+  --medapt-line-strong: #31486e;
+  --medapt-iris: #78a1e5;
+  --medapt-primary: #78a1e5;
+  --medapt-primary-hover: #9bbdf2;
+  --medapt-primary-soft: rgba(120, 161, 229, 0.14);
+  --medapt-coral: #e57a89;
+  --medapt-coral-text: #f09aa6;
+  --medapt-coral-soft: rgba(229, 122, 137, 0.14);
+  --medapt-focus: rgba(120, 161, 229, 0.34);
+  --medapt-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  --medapt-shadow-hover: 0 20px 46px rgba(0, 0, 0, 0.36);
+  --medapt-success: #4ade80;
+  --medapt-warning: #fbbf24;
+
+  --medapt-logo-halo: #0b1220;
+  --medapt-logo-veil: 0.32;
+  --medapt-logo-iris: #8ab8ff;
+  --medapt-logo-beam: #82b4ff;
+  --medapt-logo-beam-tip: #bfe0ff;
+  --medapt-logo-coral: #ff91a4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--medapt-page);
+  color: var(--medapt-text);
+  font-family: Inter, "Inter var", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+::selection {
+  background: var(--medapt-iris);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--medapt-focus);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4, p, ul, pre {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Sticky Frosted Glass Header (#site-header)
+   ========================================================================== */
+#site-header {
+  --medapt-logo-halo: var(--medapt-page);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--medapt-line);
+  background: color-mix(in srgb, var(--medapt-page) 92%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.navbar {
+  width: min(var(--medapt-shell), calc(100% - 2rem));
+  min-height: 64px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  border-radius: var(--medapt-radius-sm);
+}
+
+.navbar-brand .medapt-brand-svg {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.brand-sub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.48rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface-soft);
+  color: var(--medapt-muted);
+  font-family: var(--medapt-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.55rem 0.72rem;
+  color: var(--medapt-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  border-radius: var(--medapt-radius-sm);
+  transition: color 150ms ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0.72rem;
+  bottom: 0.2rem;
+  left: 0.72rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--medapt-iris) 0%, var(--medapt-iris) 74%, var(--medapt-coral) 74%, var(--medapt-coral) 100%);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--medapt-primary);
+}
+
+.nav-link.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface);
+  color: var(--medapt-muted);
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--medapt-iris);
+  color: var(--medapt-primary);
+  background: var(--medapt-surface-blue);
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+html:not(.dark) .icon-sun { display: none; }
+html.dark .icon-moon { display: none; }
+
+/* ==========================================================================
+   Main Container
+   ========================================================================== */
+.page-main {
+  flex: 1 0 auto;
+  width: min(var(--medapt-list), calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 3.25rem;
+}
+
+/* ==========================================================================
+   Compact Hero Card (.medart-hero) — mirrors .hb-home-about
+   ========================================================================== */
+.medart-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 1.55rem 1.85rem 1.65rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-md);
+  background: var(--medapt-surface);
+}
+
+.medart-hero::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    var(--medapt-iris) 0px,
+    var(--medapt-iris) 148px,
+    var(--medapt-coral) 148px,
+    var(--medapt-coral) 196px,
+    var(--medapt-line) 196px,
+    var(--medapt-line) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.medart-hero-grid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.medart-hero-copy {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+.micro-eyebrow {
+  font-family: var(--medapt-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--medapt-primary);
+  margin-bottom: 0.45rem;
+}
+
+.medart-hero h1 {
+  font-size: clamp(1.55rem, 2.5vw, 1.92rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--medapt-text);
+  margin-bottom: 0.55rem;
+}
+
+.medart-hero h1 .hero-accent {
+  color: var(--medapt-primary);
+}
+
+.hero-dual-meanings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+  margin-bottom: 0.65rem;
+}
+
+.dual-meaning-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface-soft);
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+
+.dual-meaning-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--medapt-iris);
+}
+
+.dual-meaning-pill.is-coral::before {
+  background: var(--medapt-coral);
+}
+
+.dual-meaning-key {
+  font-family: var(--medapt-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--medapt-muted);
+}
+
+.dual-meaning-val {
+  font-weight: 650;
+  color: var(--medapt-text);
+}
+
+.medart-hero-lead {
+  color: var(--medapt-text-2);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+.medart-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons & Pills — exact MedAPT styles
+   ========================================================================== */
+.medart-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.56rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-iris);
+  color: #ffffff;
+  font-size: 0.87rem;
+  font-weight: 650;
+  line-height: 1.25;
+  box-shadow: 0 3px 10px var(--medapt-primary-soft);
+  transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.medart-btn-primary:hover {
+  transform: translateY(-1px);
+  background: var(--medapt-primary);
+}
+
+html.dark .medart-btn-primary {
+  background: rgb(59, 104, 186);
+  color: #ffffff;
+}
+
+html.dark .medart-btn-primary:hover {
+  background: rgb(72, 117, 199);
+}
+
+.medart-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.56rem 1rem;
+  border: 1px solid var(--medapt-line-strong);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface);
+  color: var(--medapt-text-2);
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.medart-btn-secondary:hover {
+  border-color: var(--medapt-iris);
+  background: var(--medapt-surface-blue);
+  color: var(--medapt-primary);
+  transform: translateY(-1px);
+}
+
+.medart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  min-height: 28px;
+  padding: 0.24rem 0.6rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface-soft);
+  color: var(--medapt-primary);
+  font-size: 0.77rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.medart-pill:hover {
+  border-color: var(--medapt-iris);
+  background: var(--medapt-surface-blue);
+  color: var(--medapt-primary-hover);
+  transform: translateY(-1px);
+}
+
+.medart-pill svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.medart-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.56rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: 999px;
+  background: var(--medapt-surface-soft);
+  color: var(--medapt-muted);
+  font-size: 0.73rem;
+  font-weight: 500;
+}
+
+.medart-status-featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  background: var(--medapt-coral-soft);
+  border: 1px solid color-mix(in srgb, var(--medapt-coral) 32%, var(--medapt-line));
+  color: var(--medapt-coral-text);
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.medart-status-featured::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--medapt-coral);
+}
+
+.medart-status-normal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  background: var(--medapt-surface-blue);
+  border: 1px solid var(--medapt-line);
+  color: var(--medapt-primary);
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.medart-status-normal::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--medapt-iris);
+}
+
+.medart-status-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  background: var(--medapt-surface-soft);
+  border: 1px solid var(--medapt-line);
+  color: var(--medapt-muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Subproject Tab Strip (#projects-stage)
+   ========================================================================== */
+.tab-bar-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--medapt-line);
+}
+
+.tab-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding-bottom: 2px;
+}
+
+.tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.series-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.85rem 0.68rem;
+  border-radius: var(--medapt-radius-sm) var(--medapt-radius-sm) 0 0;
+  color: var(--medapt-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.series-tab:hover {
+  color: var(--medapt-primary);
+  background: var(--medapt-primary-soft);
+}
+
+.series-tab[aria-selected="true"] {
+  color: var(--medapt-primary);
+}
+
+.series-tab::after {
+  position: absolute;
+  right: 0.55rem;
+  bottom: -2px;
+  left: 0.55rem;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--medapt-iris) 0%, var(--medapt-iris) 74%, var(--medapt-coral) 74%, var(--medapt-coral) 100%);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.series-tab[aria-selected="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.tab-tag-code {
+  font-family: var(--medapt-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  background: var(--medapt-surface-soft);
+  border: 1px solid var(--medapt-line);
+  color: var(--medapt-muted);
+}
+
+.tab-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--medapt-iris);
+  opacity: 0.72;
+}
+
+.tab-status-dot.is-near {
+  background: var(--medapt-coral);
+  opacity: 1;
+}
+
+.series-tab[aria-selected="true"] .tab-tag-code {
+  background: var(--medapt-surface-blue);
+  border-color: color-mix(in srgb, var(--medapt-iris) 45%, var(--medapt-line));
+  color: var(--medapt-primary);
+}
+
+.hash-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.58rem;
+  border-radius: var(--medapt-radius-sm);
+  border: 1px solid var(--medapt-line);
+  background: var(--medapt-surface);
+  color: var(--medapt-muted);
+  font-family: var(--medapt-mono);
+  font-size: 0.74rem;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.hash-hint-pill:hover {
+  border-color: var(--medapt-iris);
+  color: var(--medapt-primary);
+}
+
+.hash-hint-pill code {
+  color: var(--medapt-primary);
+  font-weight: 650;
+}
+
+/* Unknown hash notice */
+.unknown-hash-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.72rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid color-mix(in srgb, var(--medapt-coral) 35%, var(--medapt-line));
+  border-radius: var(--medapt-radius-md);
+  background: var(--medapt-coral-soft);
+  color: var(--medapt-text-2);
+  font-size: 0.86rem;
+}
+
+.unknown-hash-notice code {
+  font-family: var(--medapt-mono);
+  color: var(--medapt-coral-text);
+  font-weight: 650;
+}
+
+/* ==========================================================================
+   Spotlight View (#DIR, #Recon, ...)
+   ========================================================================== */
+.spotlight-card {
+  border: 1px solid var(--medapt-line);
+  border-top: 2.5px solid var(--medapt-iris);
+  border-radius: var(--medapt-radius-md);
+  background: var(--medapt-surface);
+  padding: 1.55rem 1.7rem;
+  box-shadow: var(--medapt-shadow);
+  margin-bottom: 1.6rem;
+}
+
+.spotlight-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.spotlight-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.code-badge {
+  font-family: var(--medapt-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--medapt-primary);
+  background: var(--medapt-surface-blue);
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-sm);
+  padding: 0.18rem 0.52rem;
+}
+
+.spotlight-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  gap: 1.55rem;
+  align-items: start;
+}
+
+.spotlight-visual {
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface-soft);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spotlight-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spotlight-visual svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spotlight-title {
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--medapt-text);
+  margin-bottom: 0.45rem;
+}
+
+.spotlight-authors {
+  font-size: 0.88rem;
+  color: var(--medapt-muted);
+  margin-bottom: 0.75rem;
+}
+
+.spotlight-summary {
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--medapt-text-2);
+  margin-bottom: 0.85rem;
+}
+
+.spotlight-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.36rem;
+}
+
+.spotlight-highlights li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.88rem;
+  color: var(--medapt-text-2);
+}
+
+.spotlight-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--medapt-iris);
+}
+
+.spotlight-highlights li:first-child::before {
+  background: var(--medapt-coral);
+}
+
+.spotlight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.05rem;
+}
+
+.spotlight-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.spotlight-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--medapt-line);
+}
+
+.bibtex-drawer {
+  margin-top: 1rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface-soft);
+  padding: 0.85rem 1rem;
+}
+
+.bibtex-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.bibtex-drawer-head span {
+  font-family: var(--medapt-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--medapt-primary);
+}
+
+.bibtex-pre {
+  font-family: var(--medapt-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--medapt-text-2);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ==========================================================================
+   Sibling Cross-Promotion Section ("More in the MedART Series")
+   ========================================================================== */
+.series-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1.5px solid var(--medapt-iris);
+}
+
+.series-section-head h2 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--medapt-text);
+}
+
+.series-section-link {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--medapt-primary);
+  transition: color 150ms ease;
+}
+
+.series-section-link:hover {
+  color: var(--medapt-coral-text);
+}
+
+.siblings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.sibling-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-md);
+  background: var(--medapt-surface);
+  text-align: left;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.sibling-card:hover {
+  border-color: color-mix(in srgb, var(--medapt-iris) 45%, var(--medapt-line));
+  box-shadow: var(--medapt-shadow);
+  transform: translateY(-1px);
+}
+
+.sibling-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sibling-arrow {
+  color: var(--medapt-faint);
+  font-size: 0.95rem;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.sibling-card:hover .sibling-arrow {
+  color: var(--medapt-coral);
+  transform: translateX(3px);
+}
+
+.sibling-card h3 {
+  font-size: 0.96rem;
+  font-weight: 650;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--medapt-text);
+}
+
+.sibling-card p {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--medapt-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sibling-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--medapt-mono);
+  font-size: 0.72rem;
+  color: var(--medapt-faint);
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--medapt-line);
+}
+
+.series-upcoming-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-md);
+  background: var(--medapt-surface);
+}
+
+.series-upcoming-card p {
+  font-size: 0.88rem;
+  color: var(--medapt-muted);
+}
+
+.series-upcoming-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* ==========================================================================
+   Overview Mode: Filter Bar + Publication-Style List Cards
+   ========================================================================== */
+.overview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.78rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--medapt-line);
+  border-top: 2.5px solid var(--medapt-iris);
+  border-radius: var(--medapt-radius-md);
+  background: var(--medapt-surface);
+}
+
+.filter-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-pill {
+  padding: 0.28rem 0.72rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: 999px;
+  background: var(--medapt-surface-soft);
+  color: var(--medapt-text-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--medapt-iris);
+  color: var(--medapt-primary);
+}
+
+.filter-pill.active {
+  background: var(--medapt-iris);
+  border-color: var(--medapt-iris);
+  color: #ffffff;
+}
+
+.overview-count {
+  font-family: var(--medapt-mono);
+  font-size: 0.75rem;
+  color: var(--medapt-muted);
+}
+
+.overview-list {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.project-list-card {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--medapt-line);
+  border-radius: var(--medapt-radius-md);
+  background: var(--medapt-surface);
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.project-list-card:hover {
+  border-color: color-mix(in srgb, var(--medapt-iris) 45%, var(--medapt-line));
+  box-shadow: var(--medapt-shadow);
+  transform: translateY(-1px);
+}
+
+.project-thumb {
+  width: 264px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--medapt-radius-sm);
+  border: 1px solid var(--medapt-line);
+  background: var(--medapt-surface-soft);
+  overflow: hidden;
+  display: block;
+}
+
+.project-thumb img,
+.project-thumb svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.project-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.project-card-title {
+  font-size: 1.04rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--medapt-text);
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.project-card-title:hover {
+  color: var(--medapt-primary);
+}
+
+.project-card-authors {
+  font-size: 0.84rem;
+  color: var(--medapt-muted);
+}
+
+.project-card-desc {
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--medapt-text-2);
+}
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   Footer — mirrors .page-footer & .medapt-footer-grid
+   ========================================================================== */
+.page-footer {
+  --medapt-logo-halo: var(--medapt-surface);
+  border-top: 1px solid var(--medapt-line);
+  background: var(--medapt-surface);
+  padding: 2rem 0 1.6rem;
+}
+
+.footer-shell {
+  width: min(var(--medapt-shell), calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.medapt-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(140px, 0.75fr) minmax(220px, 1fr);
+  gap: 1.5rem;
+  padding-bottom: 1.35rem;
+}
+
+.medapt-footer-logo .medapt-brand-svg {
+  display: block;
+  height: 38px;
+  width: auto;
+  margin-bottom: 0.65rem;
+}
+
+.footer-tagline {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--medapt-muted);
+  max-width: 44ch;
+}
+
+.footer-col-title {
+  font-family: var(--medapt-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--medapt-primary);
+  margin-bottom: 0.65rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  color: var(--medapt-muted);
+}
+
+.footer-links a:hover {
+  color: var(--medapt-primary);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--medapt-line);
+  font-size: 0.82rem;
+  color: var(--medapt-muted);
+}
+
+/* ==========================================================================
+   Floating Back-to-Top & Toast
+   ========================================================================== */
+.medart-back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 30;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--medapt-line-strong);
+  border-radius: var(--medapt-radius-sm);
+  background: var(--medapt-surface);
+  color: var(--medapt-primary);
+  box-shadow: var(--medapt-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease, border-color 150ms ease;
+}
+
+.medart-back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.medart-back-to-top:hover {
+  border-color: var(--medapt-iris);
+  background: var(--medapt-surface-blue);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 60;
+  transform: translate(-50%, 16px);
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--medapt-radius-sm);
+  border: 1px solid var(--medapt-line-strong);
+  background: var(--medapt-text);
+  color: var(--medapt-page);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--medapt-shadow-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 880px) {
+  .spotlight-layout {
+    grid-template-columns: 1fr;
+  }
+  .siblings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-list-card {
+    grid-template-columns: 1fr;
+  }
+  .project-thumb {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-menu {
+    display: none;
+  }
+  .medart-hero {
+    padding: 1.25rem 1.2rem 1.35rem;
+  }
+  .spotlight-card {
+    padding: 1.2rem;
+  }
+  .siblings-grid {
+    grid-template-columns: 1fr;
+  }
+  .medapt-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
